@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Wallet| Income & Expense Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+     
+    <header class="app-header">
+        <div class="container header-content">
+            <div>
+                <h1>Student Wallet</h1>
+                <p class="subtitle">Track your daily income & expenses effortlessly</p>
+            </div>
+            <div class="header-actions">
+                <button id="export-csv-btn" class="btn btn-secondary" type="button" aria-label="Export transactions toCSV">
+                    Export CSV
+                </button>
+                <button id="theme-toggle" class="btn btn-secondary" type="button" aria-label="Toggle dark or light mode">
+                    🌙 Dark Mode
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="container">
+        <!-- Summary Cards Section -->
+         <section aria-labelledby="summary-heading" class="summary-section">
+            <h2 id="summary-heading" class="visually-hidden">Financial Summary</h2>
+            <div class="summary-grid">
+                <article class="card balance-card">
+                    <h3>Current Balance</h3>
+                    <p id="total-balance" class="amount">₹0.00</p>
+                    <p id="converted-balance" class="converted-text">≈ $0.00 USD (Live Rate)</p>
+                </article>
+
+                <article class="card income-card">
+                    <h3>Total Income</h3>
+                    <p id="total-income" class="amount text-income">+₹0.00</p>
+                </article>
+                <article class="card expense-card">
+                    <h3>Total Expenses</h3>
+                    <p id="total-expense" class="amount text-expense">-₹0.00</p>
+                </article>
+            </div>
+         </section>
+
+         <!-- Main Workspace: Form & Category Breakdown -->
+        <div class="workspace-grid">
+            <!--Add Transaction Form-->
+            <section aria-labelledby="form-heading" class="card form-section">
+                <h2 id="form-heading">Add New Transaction</h2>
+                <form id="transaction-form" novalidate>
+                 <div class="form-group">
+                    <label for="description">Description</label>
+                    <input type="text" id="description" name="description" placeholder="e.g., Canteen Lunch, Freelance" required />
+                    <small class="error-msg" id="desc-error" aria-live="polite"></small>
+                </div>  
+                <div class="form-row">
+                    <div class="form-group">
+                    <label for="amount">Amount (₹)</label>
+                    <input type="number" id="amount" name="amount" step="0.01" placeholder="e.g., 250" required />
+                    <small class="error-msg" id="amount-error" aria-live="polite"></small>
+                </div> 
+
+                <div class="form-group">
+                    <label for="type">Type</label>
+                    <select id="type" name="type">
+                        <option value="expense">Expense (-)</option>
+                        <option value="income">Income (+)</option>
+                    </select>
+                    </div>
+                </div>
+                    <div class="form-row">
+                    <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" name="category">
+                        <option value="Food">Food & Dining</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Academics">Books & Fees</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Allowance">Allowance / Salary</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>  
+                <div class="form-group">
+                    <label for="date">Date</label>
+                    <input type="date" id="date" name="date" required />
+                    <small class="error-msg" id="date-error" aria-live="polite"></small>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Add Transaction</button>
+                </form>
+            </section>
+
+            <!-- Category-wise Expense Chart (Stretch Feature) -->
+            <section aria-labelledby="chart-heading" class="card chart-section">
+                <h2 id="chart-heading">Expense Breakdown by Category</h2>
+                <div id="category-chart" class="chart-container">
+                <!-- Dynamic bars injected by JS -->
+                </div>
+            </section>
+        </div>
+        <!-- Transaction History Section -->
+            <section aria-labelledby="history-heading" class="card history-section">
+            <div class="history-header">
+                <h2 id="history-heading">Transaction History</h2>
+                <div class="filter-group">
+                <label for="filter-type" class="visually-hidden">Filter transactions</label>
+                <select id="filter-type">
+                    <option value="all">All Transactions</option>
+                    <option value="income">Income Only</option>
+                    <option value="expense">Expenses Only</option>
+                </select>
+                </div>
+            </div>
+
+        <!-- Empty State Message -->
+        <div id="empty-state" class="empty-state">
+            <p>No transactions recorded yet. Add your first income or expense above!</p>
+        </div>
+
+        <!-- Transaction List -->
+        <ul id="transaction-list" class="transaction-list">
+            <!-- Dynamic list items injected by JS -->
+        </ul>
+        </section>
+
+    </main>
+    <footer class="app-footer">
+        <div class="container">
+        <p>Milestone Project 1 • Built with Semantic HTML5, CSS3 & Vanilla ES6+ •Manvi Sohi</p>
+        </div>
+  </footer>
+<script src="script.js"></script>
+</body>
+</html>
